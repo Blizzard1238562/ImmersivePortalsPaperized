@@ -14,6 +14,7 @@ import org.bukkit.event.entity.EntityPickupItemEvent;
 import org.bukkit.event.player.PlayerAnimationEvent;
 import org.bukkit.event.player.PlayerAnimationType;
 import org.bukkit.event.player.PlayerInteractEvent;
+import org.bukkit.event.player.PlayerQuitEvent;
 import org.bukkit.inventory.EquipmentSlot;
 import org.envel.immersiveportalspaperized.bukkit.events.IEventRegistrar;
 import org.envel.immersiveportalspaperized.bukkit.nms.AnimationType;
@@ -97,6 +98,11 @@ public class EventEntityTrackingManager extends EntityTrackingManager implements
       if (hand != null) {
          this.lastHandUsed.put(event.getPlayer(), hand);
       }
+   }
+
+   @EventHandler
+   public void onPlayerQuit(PlayerQuitEvent event) {
+      this.lastHandUsed.remove(event.getPlayer());
    }
 
    @Nullable

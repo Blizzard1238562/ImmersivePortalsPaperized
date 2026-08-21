@@ -151,7 +151,7 @@ public class PlayerDataManager implements IPlayerDataManager, Listener {
          playerData.setSelection(selectionManager);
       }
 
-      playerData.getSelection().setExternalSelection(this.pendingSelectionOnJoin.get(playerId));
+      playerData.getSelection().setExternalSelection(this.pendingSelectionOnJoin.remove(playerId));
    }
 
    private void processTeleportOnJoin(@NotNull Player player, @NotNull TeleportRequest request) {
@@ -164,10 +164,13 @@ public class PlayerDataManager implements IPlayerDataManager, Listener {
          world, request.getDestX(), request.getDestY(), request.getDestZ(), request.getDestYaw(), request.getDestPitch()
       );
       Vector destinationVelocity = new Vector(request.getDestVelX(), request.getDestVelY(), request.getDestVelZ());
-      player.teleportAsync(destinationPosition);
-      player.setVelocity(destinationVelocity);
-      player.setFlying(request.isFlying());
-      player.setGliding(request.isGliding());
+      player.teleportAsync(destinationPosition).thenAccept(success -> {
+         if (Boolean.TRUE.equals(success)) {
+            player.setVelocity(destinationVelocity);
+            player.setFlying(request.isFlying());
+            player.setGliding(request.isGliding());
+         }
+      });
    }
 
    @EventHandler

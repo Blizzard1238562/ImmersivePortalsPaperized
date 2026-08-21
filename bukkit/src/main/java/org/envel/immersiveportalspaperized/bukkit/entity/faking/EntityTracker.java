@@ -93,7 +93,6 @@ public class EntityTracker implements IEntityTracker {
          this.packetManipulator.sendMetadata(this.entityInfo, this.trackingPlayers);
       }
 
-      this.packetManipulator.sendEntityHeadRotation(this.entityInfo, this.trackingPlayers);
       Vector velocity = this.entity.getVelocity();
       if (this.lastVelocity != null && !velocity.equals(this.lastVelocity)) {
          this.packetManipulator.sendEntityVelocity(this.entityInfo, velocity, this.trackingPlayers);

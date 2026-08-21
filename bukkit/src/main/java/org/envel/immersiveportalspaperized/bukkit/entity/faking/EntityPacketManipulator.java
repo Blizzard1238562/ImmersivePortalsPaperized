@@ -84,21 +84,14 @@ public class EntityPacketManipulator implements IEntityPacketManipulator {
          );
 
          int data = 0;
-         if (tracker.getEntity() instanceof Hanging) {
-            // Preserves the exact behaviour of the pre-migration code: it read the "data" field
-            // back off a freshly built (all-default) spawn packet rather than the real entity's
-            // current BlockFace, so this always rotated starting from id 0 (BlockFace.DOWN). That
-            // looks like a pre-existing bug independent of this migration - not changed here to
-            // keep this a pure library swap. Worth a look separately.
-            BlockFace currentDirection = RotationUtil.getDirection(0);
-            if (currentDirection != null) {
-               BlockFace rotated = RotationUtil.rotateBy(currentDirection, tracker.getRotation());
-               if (rotated == null) {
-                  throw new IllegalStateException("Portal attempted to rotate a hanging entity to an invalid block direction");
-               }
-
-               data = RotationUtil.getId(rotated);
+         if (tracker.getEntity() instanceof Hanging hanging) {
+            BlockFace currentDirection = hanging.getFacing();
+            BlockFace rotated = RotationUtil.rotateBy(currentDirection, tracker.getRotation());
+            if (rotated == null) {
+               throw new IllegalStateException("Portal attempted to rotate a hanging entity to an invalid block direction");
             }
+
+            data = RotationUtil.getId(rotated);
          }
 
          // NOTE: entity type conversion via SpigotConversionUtil#fromBukkitEntityType - verify

@@ -3,7 +3,6 @@ package org.envel.immersiveportalspaperized.bukkit.entity;
 import jakarta.inject.Inject;
 import java.util.ArrayList;
 import java.util.Collection;
-import java.util.HashMap;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
@@ -103,11 +102,12 @@ public class PortalEntityManager implements IPortalEntityManager {
          }
 
          Map<Entity, Location> oldOriginEntities = this.originEntities;
-         this.originEntities = new HashMap<>();
+         Map<Entity, Location> newOriginEntities = new ConcurrentHashMap<>();
          this.getNearbyEntities(this.portal.getOriginPos(), entity -> {
             Location oldLocation = oldOriginEntities == null ? null : oldOriginEntities.get(entity);
-            this.originEntities.put(entity, oldLocation != null ? oldLocation : entity.getLocation());
+            newOriginEntities.put(entity, oldLocation != null ? oldLocation : entity.getLocation());
          });
+         this.originEntities = newOriginEntities;
       }
    }
 
@@ -343,46 +343,49 @@ public class PortalEntityManager implements IPortalEntityManager {
    }
 
    private void teleportCrossServer(Player player) {
-      if (!this.alreadyTeleporting.contains(player)) {
-         this.alreadyTeleporting.add(player);
-         IPlayerData playerData = this.playerDataManager.getPlayerData(player);
-         if (playerData == null) {
-            this.logger.warning("Player with unregistered data %s", player.getUniqueId());
-         } else {
-            playerData.freezePortalViews();
-            Location destPosition = this.portal.getTransformations().moveToDestination(player.getLocation());
-            Vector destVelocity = this.portal.getTransformations().rotateToDestination(player.getVelocity());
-            TeleportRequest request = new TeleportRequest();
-            request.setDestWorldId(this.portal.getDestPos().getWorldId());
-            request.setDestWorldName(this.portal.getDestPos().getWorldName());
-            request.setDestServer(this.portal.getDestPos().getServerName());
-            request.setPlayerId(player.getUniqueId());
-            request.setDestX(destPosition.getX());
-            request.setDestY(destPosition.getY());
-            request.setDestZ(destPosition.getZ());
-            request.setDestVelX(destVelocity.getX());
-            request.setDestVelY(destVelocity.getY());
-            request.setDestVelZ(destVelocity.getZ());
-            request.setFlying(player.isFlying());
-            request.setGliding(player.isGliding());
-            request.setDestPitch(destPosition.getPitch());
-            request.setDestYaw(destPosition.getYaw());
-            this.portalClient.sendRequestToProxy(request, response -> {
-               try {
-                  response.checkForErrors();
-                  this.alreadyTeleporting.remove(player);
-               } catch (RequestException e) {
-                  this.alreadyTeleporting.remove(player);
-                  playerData.unfreezePortalViews();
-                  if (!this.pl.isEnabled()) {
-                     return;
-                  }
-
-                  this.logger.warning("An error occurred while attempting to teleport a player across servers: %s", e.getMessage());
-               }
-            });
-         }
+      if (this.alreadyTeleporting.contains(player)) {
+         return;
       }
+
+      IPlayerData playerData = this.playerDataManager.getPlayerData(player);
+      if (playerData == null) {
+         this.logger.warning("Player with unregistered data %s", player.getUniqueId());
+         return;
+      }
+
+      this.alreadyTeleporting.add(player);
+      playerData.freezePortalViews();
+      Location destPosition = this.portal.getTransformations().moveToDestination(player.getLocation());
+      Vector destVelocity = this.portal.getTransformations().rotateToDestination(player.getVelocity());
+      TeleportRequest request = new TeleportRequest();
+      request.setDestWorldId(this.portal.getDestPos().getWorldId());
+      request.setDestWorldName(this.portal.getDestPos().getWorldName());
+      request.setDestServer(this.portal.getDestPos().getServerName());
+      request.setPlayerId(player.getUniqueId());
+      request.setDestX(destPosition.getX());
+      request.setDestY(destPosition.getY());
+      request.setDestZ(destPosition.getZ());
+      request.setDestVelX(destVelocity.getX());
+      request.setDestVelY(destVelocity.getY());
+      request.setDestVelZ(destVelocity.getZ());
+      request.setFlying(player.isFlying());
+      request.setGliding(player.isGliding());
+      request.setDestPitch(destPosition.getPitch());
+      request.setDestYaw(destPosition.getYaw());
+      this.portalClient.sendRequestToProxy(request, response -> {
+         try {
+            response.checkForErrors();
+            this.alreadyTeleporting.remove(player);
+         } catch (RequestException e) {
+            this.alreadyTeleporting.remove(player);
+            playerData.unfreezePortalViews();
+            if (!this.pl.isEnabled()) {
+               return;
+            }
+
+            this.logger.warning("An error occurred while attempting to teleport a player across servers: %s", e.getMessage());
+         }
+      });
    }
 }
 

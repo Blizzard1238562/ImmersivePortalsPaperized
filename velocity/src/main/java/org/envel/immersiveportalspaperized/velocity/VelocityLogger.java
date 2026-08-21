@@ -26,6 +26,8 @@ public class VelocityLogger extends Logger {
             this.logger.warn("{}", record.getMessage());
          } else if (recordLevel >= Level.INFO.intValue()) {
             this.logger.info("{}", record.getMessage());
+         } else if (recordLevel >= Level.CONFIG.intValue()) {
+            this.logger.info("[CFG] {}", record.getMessage());
          } else if (recordLevel >= Level.FINE.intValue()) {
             this.logger.info("[FNE] {}", record.getMessage());
          } else if (recordLevel >= Level.FINER.intValue()) {

@@ -80,7 +80,7 @@ public class Config implements IProxyConfig {
       if (addressStr == null) {
          throw new RuntimeException("Missing bind address");
       } else {
-         int port = Math.toIntExact(configFile.getLong("serverPort"));
+         int port = Math.toIntExact(configFile.getLong("serverPort", 0L));
          if (port == 0) {
             throw new RuntimeException("Invalid bind port " + port);
          } else {

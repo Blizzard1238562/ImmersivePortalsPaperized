@@ -86,6 +86,11 @@ public class YamlPortalStorage extends IPortalStorage {
                continue;
             }
 
+            if (newPortal == null) {
+               this.logger.warning("Failed to load portal %s: deserialized to null", portalNumber);
+               continue;
+            }
+
             if (newPortal.getOriginPos().getWorld() == null) {
                this.pl
                   .getLogger()

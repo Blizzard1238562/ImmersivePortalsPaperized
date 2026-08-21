@@ -1,5 +1,6 @@
 package org.envel.immersiveportalspaperized.bukkit.command;
 
+import java.util.ArrayList;
 import java.util.List;
 import java.util.UUID;
 
@@ -194,8 +195,15 @@ public class CustomPortalCommands {
       } else {
          this.portalManager.removePortal(portal);
          if (removeDestination && !portal.isCrossServer()) {
+            // Only remove the portal(s) at the destination that actually link back to this one -
+            // the destination can be a hub location shared by other, unrelated portals, and those
+            // must not be deleted as collateral damage.
             Location destPosition = portal.getDestPos().getLocation();
-            this.portalManager.removePortalsAt(destPosition);
+            for (IPortal candidate : new ArrayList<>(this.portalManager.getPortalsAt(destPosition))) {
+               if (candidate.getDestPos().equals(portal.getOriginPos())) {
+                  this.portalManager.removePortal(candidate);
+               }
+            }
          }
 
          player.sendMessage(this.messageConfig.getChatMessage(player, "portalRemoved"));

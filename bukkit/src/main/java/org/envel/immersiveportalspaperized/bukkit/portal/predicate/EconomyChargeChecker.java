@@ -1,9 +1,9 @@
 package org.envel.immersiveportalspaperized.bukkit.portal.predicate;
 
 import io.foxserver.common.locale.LocaleAPI;
-import java.util.HashMap;
 import java.util.Map;
 import java.util.UUID;
+import java.util.concurrent.ConcurrentHashMap;
 import org.bukkit.entity.Player;
 import org.envel.immersiveportalspaperized.api.ImmersivePortal;
 import org.envel.immersiveportalspaperized.api.PortalPredicate;
@@ -21,7 +21,7 @@ public class EconomyChargeChecker implements PortalPredicate {
    private final EconomyManager economyManager;
    private final LocaleAPI localeApi;
    private final MessageConfig messageConfig;
-   private final Map<UUID, Long> messageCooldowns = new HashMap<>();
+   private final Map<UUID, Long> messageCooldowns = new ConcurrentHashMap<>();
 
    @Inject
    public EconomyChargeChecker(EconomyManager economyManager, LocaleAPI localeApi, MessageConfig messageConfig) {

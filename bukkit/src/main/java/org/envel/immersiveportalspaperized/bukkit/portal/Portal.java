@@ -1,5 +1,6 @@
 package org.envel.immersiveportalspaperized.bukkit.portal;
 
+import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.UUID;
@@ -166,7 +167,17 @@ public class Portal implements IPortal, ConfigurationSerializable {
       this.viewableBlocks.reset();
       this.originPos.getLocation().getBlock().setType(Material.AIR);
       if (removeOtherDirection) {
-         this.portalManager.removePortalsAt(this.destPos.getLocation());
+         // Only remove the portal(s) at destPos that actually link back to us - destPos can be a
+         // hub location shared by other, unrelated portals (registerPortal() explicitly allows
+         // multiple portals at one origin as long as their destPos differs), and those must not be
+         // deleted as collateral damage.
+         Location destLoc = this.destPos.getLocation();
+         for (IPortal candidate : new ArrayList<>(this.portalManager.getPortalsAt(destLoc))) {
+            if (candidate.getDestPos().equals(this.originPos)) {
+               this.portalManager.removePortal(candidate);
+            }
+         }
+
          if (this.isNetherPortal()) {
             this.destPos.getLocation().getBlock().setType(Material.AIR);
          }
@@ -299,7 +310,7 @@ public class Portal implements IPortal, ConfigurationSerializable {
          (PortalPosition)map.get("originPos"),
          (PortalPosition)map.get("destPos"),
          (Vector)map.get("size"),
-         (Boolean)map.get("anchored"),
+         (Boolean)map.getOrDefault("anchored", true),
          id,
          ownerId,
          (String)map.get("name"),

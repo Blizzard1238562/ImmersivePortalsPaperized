@@ -116,7 +116,10 @@ public class PortalEffectsTask implements Runnable {
                   preset.getOffsetZ(),
                   preset.getParticleSpeed()
                );
-               if (portal.isSoundEnabled() && preset.getSound() != null && this.tickCount % preset.getSoundIntervalTicks() == 0L) {
+               if (portal.isSoundEnabled()
+                  && preset.getSound() != null
+                  && preset.getSoundIntervalTicks() > 0
+                  && this.tickCount % preset.getSoundIntervalTicks() == 0L) {
                   for (Player player : world.getPlayers()) {
                      if (player.getLocation().distanceSquared(loc) < SOUND_RADIUS_SQUARED) {
                         player.playSound(loc, preset.getSound(), preset.getSoundVolume(), preset.getSoundPitch());

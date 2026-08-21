@@ -83,7 +83,7 @@ public class CommandTree {
 
    public boolean onGlobalCommand(CommandSender sender, String label, String[] args) {
       List<String> argsList = new ArrayList<>(Arrays.asList(args));
-      argsList.add(0, label);
+      argsList.add(0, stripNamespace(label));
       args = argsList.toArray(new String[0]);
 
       try {
@@ -96,13 +96,23 @@ public class CommandTree {
 
    public List<String> onGlobalTabComplete(CommandSender sender, String label, String[] args) {
       List<String> argsList = new ArrayList<>(Arrays.asList(args));
-      argsList.add(0, label);
+      argsList.add(0, stripNamespace(label));
       if (argsList.get(argsList.size() - 1).isBlank()) {
          argsList.remove(argsList.size() - 1);
       }
 
       args = argsList.toArray(new String[0]);
       return this.rootNode.tabComplete(sender, args);
+   }
+
+   /**
+    * Bukkit passes the label exactly as typed, e.g. "immersiveportalspaperized:bp" when the
+    * command is invoked with its namespace prefix. The command tree's aliases are only
+    * registered without a namespace, so that prefix must be stripped before routing.
+    */
+   private static String stripNamespace(String label) {
+      int colonIndex = label.indexOf(':');
+      return colonIndex == -1 ? label : label.substring(colonIndex + 1);
    }
 
    public void registerTestCommands() {

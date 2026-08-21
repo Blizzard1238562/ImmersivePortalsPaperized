@@ -58,7 +58,9 @@ public class UpdateChecker {
       this.currentVersion = pl.getDescription().getVersion();
       // Modrinth requires a uniquely-identifying User-Agent on every API request (generic/HTTP
       // library user agents risk being blocked) - see https://docs.modrinth.com/api/#user-agents
-      this.userAgent = "Envel/ImmersivePortalsPaperized/" + this.currentVersion + " (https://github.com/OpenCommunity-Original/ImmersivePortalsPaperized)";
+      this.userAgent = "Envel/ImmersivePortalsPaperized/"
+         + this.currentVersion
+         + " (https://github.com/OpenCommunity-Original/ImmersivePortalsPaperized)";
       this.httpClient = HttpClient.newBuilder().connectTimeout(REQUEST_TIMEOUT).build();
    }
 
@@ -123,7 +125,12 @@ public class UpdateChecker {
                   DOWNLOAD_URL
                );
          } else {
-            this.logger.fine("ImmersivePortalsPaperized is up to date (running %s, latest release is %s).", this.currentVersion, best);
+            this.logger
+               .fine(
+                  "ImmersivePortalsPaperized is up to date (running %s, latest release is %s).",
+                  this.currentVersion,
+                  best
+               );
          }
       } catch (IOException e) {
          this.logger.fine("Update check failed: could not reach Modrinth: %s", e.getMessage());
@@ -147,7 +154,9 @@ public class UpdateChecker {
          }
 
          JsonObject versionObj = element.getAsJsonObject();
-         if (versionObj.has("version_type") && !RELEASE_CHANNEL.equals(versionObj.get("version_type").getAsString())) {
+         boolean isNonRelease = versionObj.has("version_type")
+            && !RELEASE_CHANNEL.equals(versionObj.get("version_type").getAsString());
+         if (isNonRelease) {
             continue;
          }
 

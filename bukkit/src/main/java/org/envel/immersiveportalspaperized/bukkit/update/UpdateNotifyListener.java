@@ -26,7 +26,12 @@ public class UpdateNotifyListener implements Listener {
    private final MiscConfig miscConfig;
 
    @Inject
-   public UpdateNotifyListener(IEventRegistrar eventRegistrar, UpdateChecker updateChecker, MessageConfig messageConfig, MiscConfig miscConfig) {
+   public UpdateNotifyListener(
+      IEventRegistrar eventRegistrar,
+      UpdateChecker updateChecker,
+      MessageConfig messageConfig,
+      MiscConfig miscConfig
+   ) {
       this.updateChecker = updateChecker;
       this.messageConfig = messageConfig;
       this.miscConfig = miscConfig;

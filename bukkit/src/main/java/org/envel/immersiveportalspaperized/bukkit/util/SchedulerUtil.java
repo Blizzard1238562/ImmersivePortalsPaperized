@@ -55,6 +55,7 @@ public class SchedulerUtil {
       }
 
       SchedulerUtil.PortalTask[] taskRef = new SchedulerUtil.PortalTask[1];
+      SchedulerUtil.PortalTask[] underlyingRef = new SchedulerUtil.PortalTask[1];
       Runnable wrapped = () -> {
          try {
             runnable.run();
@@ -62,13 +63,18 @@ public class SchedulerUtil {
             activeTasks.remove(taskRef[0]);
          }
       };
-      SchedulerUtil.PortalTask task = scheduler.apply(wrapped);
       SchedulerUtil.PortalTask wrappedTask = () -> {
          activeTasks.remove(taskRef[0]);
-         task.cancel();
+         if (underlyingRef[0] != null) {
+            underlyingRef[0].cancel();
+         }
       };
+      // taskRef/activeTasks must be populated before scheduling: some schedulers (e.g. Folia's
+      // async scheduler) can invoke `wrapped` immediately/synchronously, and its finally block
+      // needs taskRef[0] to already be set so it actually removes the entry it's about to add.
       taskRef[0] = wrappedTask;
       activeTasks.add(wrappedTask);
+      underlyingRef[0] = scheduler.apply(wrapped);
       return wrappedTask;
    }
 

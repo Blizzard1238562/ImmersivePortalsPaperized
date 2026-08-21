@@ -1,7 +1,9 @@
 package org.envel.immersiveportalspaperized.bukkit.tasks;
 
 import java.util.Comparator;
+import java.util.Set;
 import java.util.concurrent.BlockingQueue;
+import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.PriorityBlockingQueue;
 import org.envel.immersiveportalspaperized.bukkit.player.view.block.PlayerBlockView;
 import org.envel.immersiveportalspaperized.shared.logging.Logger;
@@ -13,7 +15,7 @@ public abstract class BlockUpdateFinisher {
    private final BlockingQueue<BlockUpdateFinisher.BlockViewUpdateInfo> updateQueue = new PriorityBlockingQueue(
       11, Comparator.comparingInt((BlockUpdateFinisher.BlockViewUpdateInfo info) -> info.type == BlockUpdateFinisher.BlockViewUpdateType.RESET ? 0 : 1)
    );
-   private final java.util.Set<BlockUpdateFinisher.BlockViewUpdateInfo> scheduledUpdates = new java.util.HashSet<>();
+   private final Set<BlockUpdateFinisher.BlockViewUpdateInfo> scheduledUpdates = ConcurrentHashMap.newKeySet();
    protected final Logger logger;
    private volatile boolean hasStopped = false;
 

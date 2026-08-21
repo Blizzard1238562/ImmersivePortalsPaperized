@@ -150,7 +150,6 @@ public class MaterialUtil {
 
    private static synchronized void initialize() {
       if (!initialized) {
-         initialized = true;
          if (Bukkit.getServer() != null) {
             try {
                Class<?> entityBlockClass = Class.forName("net.minecraft.world.level.block.EntityBlock");
@@ -184,6 +183,10 @@ public class MaterialUtil {
                }
             }
          }
+
+         // Published last so a thread that observes initialized == true (unsynchronized, via the
+         // isTileEntity() fast path) is guaranteed to also see the fully-populated set.
+         initialized = true;
       }
    }
 

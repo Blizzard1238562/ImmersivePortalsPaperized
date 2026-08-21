@@ -173,7 +173,9 @@ public class ClientRequestHandler implements IRequestHandler {
             onFinish.accept(new Response());
          } catch (RequestException var6) {
             this.logger.warning("An error occurred while trying to sync destination selection for player with ID %s", request.getPlayerId());
-            var6.printStackTrace();
+            Response errorResponse = new Response();
+            errorResponse.setError(var6);
+            onFinish.accept(errorResponse);
          }
       });
    }

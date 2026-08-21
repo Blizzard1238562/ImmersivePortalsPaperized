@@ -4,7 +4,6 @@ import java.io.IOException;
 import java.net.ServerSocket;
 import java.net.Socket;
 import java.util.ArrayList;
-import java.util.HashSet;
 import java.util.Map;
 import java.util.Set;
 import java.util.concurrent.ConcurrentHashMap;
@@ -28,7 +27,7 @@ public class PortalServer implements IPortalServer {
    private final Logger logger;
    private final IProxyConfig config;
    private final IClientHandler.Factory serverHandlerFactory;
-   private final Set<IClientHandler> connectedServers = new HashSet<>();
+   private final Set<IClientHandler> connectedServers = ConcurrentHashMap.newKeySet();
    private final Map<String, IClientHandler> registeredServers = new ConcurrentHashMap<>();
    private ServerSocket serverSocket;
    private volatile boolean isRunning = false;

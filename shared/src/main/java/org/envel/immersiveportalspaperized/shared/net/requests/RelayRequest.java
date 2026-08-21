@@ -25,7 +25,11 @@ public class RelayRequest extends Request {
 
       try {
          new ObjectOutputStream(outputStream).writeObject(request);
-      } catch (IOException var4) {
+      } catch (IOException e) {
+         // Should never happen for a well-formed Request implementation - fail loudly here rather
+         // than silently leaving innerRequest truncated/empty, which would otherwise surface as a
+         // confusing EOFException/StreamCorruptedException far away on the receiving end.
+         throw new IllegalStateException("Failed to serialize inner request for relaying: " + request.getClass().getName(), e);
       }
 
       this.innerRequest = outputStream.toByteArray();

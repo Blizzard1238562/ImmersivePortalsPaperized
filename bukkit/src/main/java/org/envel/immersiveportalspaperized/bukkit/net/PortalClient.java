@@ -164,7 +164,7 @@ public class PortalClient implements IPortalClient {
    private void processResponse(Response response) {
       Consumer<Response> waiter = this.waitingRequests.remove(response.getId());
       if (waiter == null) {
-         throw new IllegalStateException("Received response for request that didn't exist");
+         this.logger.warning("Received response for request that didn't exist (id %d) - ignoring", response.getId());
       } else {
          SchedulerUtil.runTask(() -> waiter.accept(response));
       }
@@ -303,6 +303,10 @@ public class PortalClient implements IPortalClient {
             eResponse.setError(var5);
             onFinish.accept(eResponse);
          } catch (ClassNotFoundException | IOException var6) {
+            this.logger.warning("Failed to deserialize relayed response: %s", var6.getMessage());
+            Response eResponse = new Response();
+            eResponse.setError(new RequestException(var6, "Failed to deserialize relayed response"));
+            onFinish.accept(eResponse);
             this.disconnect();
          }
       });

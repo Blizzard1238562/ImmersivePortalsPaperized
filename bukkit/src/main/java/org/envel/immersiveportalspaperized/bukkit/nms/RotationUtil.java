@@ -51,7 +51,7 @@ public class RotationUtil {
    }
 
    public static byte getPacketRotationByte(float angle) {
-      return (byte)(angle * 256.0F / 360.0F);
+      return (byte)getPacketRotationInt(angle);
    }
 
    static {

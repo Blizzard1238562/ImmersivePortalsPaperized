@@ -78,6 +78,8 @@ public class LocalBlockDataFetcher implements IBlockDataFetcher {
       if (SchedulerUtil.isFolia()) {
          BlockData data = this.cachedStates.get(position);
          return data == null ? Bukkit.createBlockData(Material.AIR) : data;
+      } else if (this.destinationWorld == null) {
+         return Bukkit.createBlockData(Material.AIR);
       } else {
          return position.getBlock(this.destinationWorld).getBlockData();
       }

@@ -17,18 +17,18 @@ public class ModernChunkLoader implements IChunkLoader {
 
    @Override
    public void setForceLoaded(Chunk chunk) {
-      SchedulerUtil.runTask(() -> {
-         chunk.setForceLoaded(true);
-         this.loadedChunks.add(new ChunkPosition(chunk));
-      });
+      // loadedChunks is updated synchronously (not inside the deferred task below) so that a
+      // setNotForceLoaded() call for the same chunk in the same tick sees it as already loaded -
+      // otherwise the two tasks could run out of order relative to this bookkeeping and leave the
+      // chunk permanently force-loaded with no task left to undo it.
+      this.loadedChunks.add(new ChunkPosition(chunk));
+      SchedulerUtil.runTask(() -> chunk.setForceLoaded(true));
    }
 
    @Override
    public void setForceLoaded(ChunkPosition chunk) {
-      SchedulerUtil.runTask(() -> {
-         chunk.getWorld().setChunkForceLoaded(chunk.x, chunk.z, true);
-         this.loadedChunks.add(chunk);
-      });
+      this.loadedChunks.add(chunk);
+      SchedulerUtil.runTask(() -> chunk.getWorld().setChunkForceLoaded(chunk.x, chunk.z, true));
    }
 
    @Override

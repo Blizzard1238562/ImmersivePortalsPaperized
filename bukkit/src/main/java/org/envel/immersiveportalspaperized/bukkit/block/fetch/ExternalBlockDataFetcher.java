@@ -3,6 +3,8 @@ package org.envel.immersiveportalspaperized.bukkit.block.fetch;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.UUID;
+import org.bukkit.Bukkit;
+import org.bukkit.Material;
 import org.bukkit.block.data.BlockData;
 import org.envel.immersiveportalspaperized.api.IntVector;
 import org.envel.immersiveportalspaperized.bukkit.config.RenderConfig;
@@ -69,7 +71,8 @@ public class ExternalBlockDataFetcher implements IBlockDataFetcher {
    @NotNull
    @Override
    public BlockData getData(@NotNull IntVector position) {
-      return this.currentStates.get(position);
+      BlockData data = this.currentStates.get(position);
+      return data == null ? Bukkit.createBlockData(Material.AIR) : data;
    }
 }
 

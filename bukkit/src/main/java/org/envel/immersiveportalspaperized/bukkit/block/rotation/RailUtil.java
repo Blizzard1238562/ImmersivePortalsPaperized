@@ -17,6 +17,10 @@ public class RailUtil {
    @Nullable
    public static Shape rotateRailShape(Shape shape, Matrix matrix) {
       RailUtil.RailShapeSet set = shapeToRotationSet.get(shape);
+      if (set == null) {
+         return shape;
+      }
+
       Vector direction = set.shapeToDirection.get(shape);
       Vector rotatedDir = MathUtil.round(matrix.transform(direction));
       Shape rotated = set.directionToShape.get(rotatedDir);

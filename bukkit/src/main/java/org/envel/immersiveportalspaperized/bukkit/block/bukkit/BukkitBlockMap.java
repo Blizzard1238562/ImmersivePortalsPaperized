@@ -93,7 +93,7 @@ public class BukkitBlockMap extends FloodFillBlockMap {
          BlockData destData = this.dataFetcher.getData(destPos);
          if (destData == null) {
             this.logger.warning("Fetched data was null even though the request to get the data had already succeeded. This shouldn't happen!");
-            return;
+            continue;
          }
 
          boolean isOccluding = destData.getMaterial().isOccluding();

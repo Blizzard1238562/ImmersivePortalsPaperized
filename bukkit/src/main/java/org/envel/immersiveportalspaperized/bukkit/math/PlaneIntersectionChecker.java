@@ -31,8 +31,8 @@ public class PlaneIntersectionChecker {
          if (t > MathUtil.EPSILON) {
             Vector portalIntersectPoint = this.rayOrigin.clone().add(direction.multiply(t));
             Vector distCenter = portalIntersectPoint.subtract(this.planeCenter);
-            return Math.abs(distCenter.getX()) <= this.maxDev.getX()
-               && Math.abs(distCenter.getY()) <= this.maxDev.getY()
+            return Math.abs(distCenter.getX()) <= Math.abs(this.maxDev.getX())
+               && Math.abs(distCenter.getY()) <= Math.abs(this.maxDev.getY())
                && Math.abs(distCenter.getZ()) <= Math.abs(this.maxDev.getZ());
          }
       }

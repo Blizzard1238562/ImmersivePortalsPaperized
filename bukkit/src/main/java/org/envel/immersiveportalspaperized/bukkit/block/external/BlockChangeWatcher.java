@@ -40,6 +40,9 @@ public class BlockChangeWatcher implements IBlockChangeWatcher {
    @Override
    public Map<IntVector, Integer> checkForChanges() {
       Map<IntVector, Integer> result = new HashMap<>();
+      if (this.world == null) {
+         return result;
+      }
 
       for (int x = -this.xAndZRadius; x <= this.xAndZRadius; x++) {
          for (int z = -this.xAndZRadius; z <= this.xAndZRadius; z++) {

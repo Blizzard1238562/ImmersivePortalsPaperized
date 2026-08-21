@@ -147,6 +147,11 @@ public class TestingCommands {
    @Path("immersiveportalspaperized/test/restoreSerializedBlocks")
    @RequiresPlayer
    public boolean doTestDeserialization(Player player) {
+      if (this.storedData == null) {
+         player.sendMessage("No serialized block data found - run /bp test serializeBlocks first.");
+         return false;
+      }
+
       OperationTimer timer = new OperationTimer();
       int i = 0;
 

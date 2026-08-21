@@ -199,7 +199,7 @@ public class MessageConfig {
       String rawPrefix = this.localeApi.getRaw(player, "prefix");
       return rawPrefix != null && !rawPrefix.equals("<gray>[<green>ImmersivePortalsPaperized</green>]</gray> ")
          ? rawPrefix
-         : "<bold><gradient:#00FFA0:#00BFFF>ImmersivePortalsPaperized</gradient></bold> <gray>Â»</gray> ";
+         : "<bold><gradient:#00FFA0:#00BFFF>ImmersivePortalsPaperized</gradient></bold> <gray>»</gray> ";
    }
 
    public String getRawMessage(String name) {

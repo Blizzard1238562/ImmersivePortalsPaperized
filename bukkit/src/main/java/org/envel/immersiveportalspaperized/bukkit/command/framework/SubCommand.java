@@ -294,6 +294,10 @@ public class SubCommand implements ICommand {
             return Long.parseLong(argument);
          } else if (type == byte.class) {
             return Byte.parseByte(argument);
+         } else if (type == double.class) {
+            return Double.parseDouble(argument);
+         } else if (type == float.class) {
+            return Float.parseFloat(argument);
          } else if (type == boolean.class) {
             if (argument.equalsIgnoreCase("true") || argument.equalsIgnoreCase("yes")) {
                return true;

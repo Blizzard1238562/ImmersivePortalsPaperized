@@ -324,7 +324,7 @@ public class PortalAdminGUI implements Listener {
    private void handleListClick(Player player, PortalAdminGUI.GUISession session, int slot) {
       if (slot == 45 && session.page > 0) {
          this.openListPage(player, session.page - 1);
-      } else if (slot == 53) {
+      } else if (slot == 53 && (session.page + 1) * 45 < session.portalsCache.size()) {
          this.openListPage(player, session.page + 1);
       } else {
          if (slot < 45) {

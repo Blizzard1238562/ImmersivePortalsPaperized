@@ -69,8 +69,10 @@ public class MiscConfig {
             } else {
                this.testingCommandsEnabled = config.getBoolean("enableTestingCommands");
                this.portalSaveInterval = config.getInt("portalSaveInterval");
-               if (this.portalSaveInterval <= 0) {
-                  throw new IllegalArgumentException("portalSaveInterval must be greater than 0 (got " + this.portalSaveInterval + ")");
+               if (this.portalSaveInterval <= 0 && this.portalSaveInterval != -1) {
+                  throw new IllegalArgumentException(
+                     "portalSaveInterval must be greater than 0, or -1 to disable (got " + this.portalSaveInterval + ")"
+                  );
                } else {
                   this.maxPortalsPerPlayer = config.getInt("maxPortalsPerPlayer", 3);
                   this.preventDuplicatePortals = config.getBoolean("preventDuplicatePortals", true);

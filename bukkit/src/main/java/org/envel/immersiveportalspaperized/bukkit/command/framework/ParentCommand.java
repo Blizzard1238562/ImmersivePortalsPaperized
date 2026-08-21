@@ -80,7 +80,7 @@ public class ParentCommand implements ICommand {
       if (args.length == 0) {
          return new ArrayList<>(this.filterSubCommands(sender).keySet());
       } else {
-         String lastArg = args[0];
+         String lastArg = args[0].toLowerCase();
          ICommand validEnteredCommand = this.subCommands.get(lastArg);
          if (validEnteredCommand instanceof ParentCommand) {
             return ((ParentCommand)validEnteredCommand).tabComplete(sender, ArrayUtil.removeFirstElement(args));
@@ -137,7 +137,7 @@ public class ParentCommand implements ICommand {
 
          headerStr = headerStr.replace("{page}", String.valueOf(page)).replace("{total_pages}", String.valueOf(totalPages));
          sender.sendMessage(mm.deserialize(headerStr));
-         sender.sendMessage(mm.deserialize("<yellow>â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€</yellow>"));
+         sender.sendMessage(mm.deserialize("<yellow>──────────────────────────────────────────────────</yellow>"));
 
          for (int i = startIndex; i < endIndex; i++) {
             ParentCommand.HelpEntry entry = entries.get(i);
@@ -149,7 +149,7 @@ public class ParentCommand implements ICommand {
             }
 
             String cleanCommand = "/" + path + " " + name;
-            String label = "<gold>â€¢ <yellow>/" + path + " <white>" + name + "</white>";
+            String label = "<gold>• <yellow>/" + path + " <white>" + name + "</white>";
             String desc = "";
             String argsUsage = "";
             if (subCommand instanceof SubCommand sc) {
@@ -162,8 +162,10 @@ public class ParentCommand implements ICommand {
                pathForTranslation = pathForTranslation.substring(1);
             }
 
-            if (pathForTranslation.startsWith("p")) {
+            if (pathForTranslation.equals("p") || pathForTranslation.startsWith("p ")) {
                pathForTranslation = "immersiveportalspaperized" + pathForTranslation.substring(1);
+            } else if (pathForTranslation.equals("bp") || pathForTranslation.startsWith("bp ")) {
+               pathForTranslation = "immersiveportalspaperized" + pathForTranslation.substring(2);
             }
 
             String keyName = (pathForTranslation + "_" + name).replace(" ", "_").replace("/", "_").toLowerCase();
@@ -216,17 +218,17 @@ public class ParentCommand implements ICommand {
             sender.sendMessage(mm.deserialize(miniMessageString));
          }
 
-         sender.sendMessage(mm.deserialize("<yellow>â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€</yellow>"));
+         sender.sendMessage(mm.deserialize("<yellow>──────────────────────────────────────────────────</yellow>"));
          if (totalPages > 1) {
             String footer = "";
             String prevText = this.localeApi.getRaw(player, "help_previous");
             if (prevText == null) {
-               prevText = "[â—€ Previous]";
+               prevText = "[◀ Previous]";
             }
 
             String nextText = this.localeApi.getRaw(player, "help_next");
             if (nextText == null) {
-               nextText = "[Next â–¶]";
+               nextText = "[Next ▶]";
             }
 
             String goToPageText = this.localeApi.getRaw(player, "help_go_to_page");

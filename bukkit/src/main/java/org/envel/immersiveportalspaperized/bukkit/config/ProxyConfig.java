@@ -44,8 +44,10 @@ public class ProxyConfig {
          int port = section.getInt("proxyPort");
          this.address = new InetSocketAddress(rawAddress, port);
          this.reconnectionDelay = section.getInt("reconnectionDelay");
-         if (this.reconnectionDelay <= 0) {
-            throw new IllegalArgumentException("reconnectionDelay must be greater than 0 (got " + this.reconnectionDelay + ")");
+         if (this.reconnectionDelay <= 0 && this.reconnectionDelay != -1) {
+            throw new IllegalArgumentException(
+               "reconnectionDelay must be greater than 0, or -1 to disable (got " + this.reconnectionDelay + ")"
+            );
          } else {
             this.overrideServerName = section.getString("serverName");
             if (this.overrideServerName != null && this.overrideServerName.isEmpty()) {
